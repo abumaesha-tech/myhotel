@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Rate Plan Views -->
+    <record id="view_hotel_rate_plan_list" model="ir.ui.view">
+        <field name="name">hotel.rate.plan.list</field>
+        <field name="model">hotel.rate.plan</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="plan_type"/>
+                <field name="meal_plan"/>
+                <field name="tax_ids" widget="many2many_tags"/>
+                <field name="is_default"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hotel_rate_plan_form" model="ir.ui.view">
+        <field name="name">hotel.rate.plan.form</field>
+        <field name="model">hotel.rate.plan</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="plan_type"/>
+                        </group>
+                        <group>
+                            <field name="meal_plan"/>
+                            <field name="tax_ids" widget="many2many_tags"/>
+                            <field name="is_default"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hotel_rate_plan" model="ir.actions.act_window">
+        <field name="name">Rate Plans</field>
+        <field name="res_model">hotel.rate.plan</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Tariff Chart Views -->
+    <record id="view_hotel_tariff_list" model="ir.ui.view">
+        <field name="name">hotel.tariff.list</field>
+        <field name="model">hotel.tariff</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="room_type_id"/>
+                <field name="rate_plan_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="rack_rate"/>
+                <field name="rate_single"/>
+                <field name="rate_double"/>
+                <field name="rate_triple"/>
+                <field name="child_charge"/>
+                <field name="extra_bed_charge"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hotel_tariff_form" model="ir.ui.view">
+        <field name="name">hotel.tariff.form</field>
+        <field name="model">hotel.tariff</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="room_type_id"/>
+                            <field name="rate_plan_id"/>
+                            <field name="currency_id"/>
+                        </group>
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="rack_rate"/>
+                        </group>
+                    </group>
+                    <group string="Package Price based on Adult Occupancy (Net)">
+                        <group>
+                            <field name="rate_single"/>
+                            <field name="rate_double"/>
+                            <field name="rate_triple"/>
+                        </group>
+                        <group>
+                            <field name="rate_four"/>
+                            <field name="rate_five"/>
+                            <field name="rate_six"/>
+                        </group>
+                    </group>
+                    <group string="Additional Charges">
+                        <group>
+                            <field name="child_charge"/>
+                            <field name="extra_bed_charge"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hotel_tariff" model="ir.actions.act_window">
+        <field name="name">Tariff Chart</field>
+        <field name="res_model">hotel.tariff</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_hotel" model="ir.ui.view">
+        <field name="name">res.partner.form.hotel</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Hotel Profile" name="hotel_profile">
+                    <group>
+                        <group string="Guest Information">
+                            <field name="is_hotel_guest"/>
+                            <field name="id_type" invisible="not is_hotel_guest"/>
+                            <field name="id_number" invisible="not is_hotel_guest"/>
+                            <field name="nationality_id" invisible="not is_hotel_guest"/>
+                            <field name="date_of_birth" invisible="not is_hotel_guest"/>
+                            <field name="gender" invisible="not is_hotel_guest"/>
+                        </group>
+                        <group string="Travel Agent / OTA / Corporate">
+                            <field name="is_travel_agent"/>
+                            <field name="ta_code" invisible="not is_travel_agent"/>
+                            <field name="default_commission" invisible="not is_travel_agent"/>
+                            <field name="credit_allowed" invisible="not is_travel_agent"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_hotel_guests" model="ir.actions.act_window">
+        <field name="name">Guests</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_hotel_guest', '=', True)]</field>
+        <field name="context">{'default_is_hotel_guest': True}</field>
+    </record>
+
+    <record id="action_hotel_travel_agents" model="ir.actions.act_window">
+        <field name="name">Travel Agents / OTA</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_travel_agent', '=', True)]</field>
+        <field name="context">{'default_is_travel_agent': True, 'default_is_company': True}</field>
+    </record>
+</odoo>

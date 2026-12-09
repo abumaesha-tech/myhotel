@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: odoo18_hotel_db
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_USER=odoo
+      - POSTGRES_PASSWORD=odoo
+      - PGDATA=/var/lib/postgresql/data/pgdata
+    volumes:
+      - odoo-db-data:/var/lib/postgresql/data/pgdata
+    restart: unless-stopped
+
+  odoo:
+    image: odoo:18.0
+    container_name: odoo18_hotel_app
+    depends_on:
+      - db
+    ports:
+      - "8069:8069"
+      - "8072:8072" # Longpolling / Livechat / Bus
+    volumes:
+      - odoo-web-data:/var/lib/odoo
+      - ./config:/etc/odoo
+      - ./custom-addons:/mnt/extra-addons
+    environment:
+      - HOST=db
+      - USER=odoo
+      - PASSWORD=odoo
+    command: odoo -c /etc/odoo/odoo.conf --dev=xml,qweb,assets
+    restart: unless-stopped
+
+volumes:
+  odoo-db-data:
+  odoo-web-data:

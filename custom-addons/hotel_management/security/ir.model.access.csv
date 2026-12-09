@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hotel_room_type_user,hotel.room.type.user,model_hotel_room_type,base.group_user,1,1,1,1
+access_hotel_room_user,hotel.room.user,model_hotel_room,base.group_user,1,1,1,1
+access_hotel_rate_plan_user,hotel.rate.plan.user,model_hotel_rate_plan,base.group_user,1,1,1,1
+access_hotel_tariff_user,hotel.tariff.user,model_hotel_tariff,base.group_user,1,1,1,1
+access_hotel_reservation_user,hotel.reservation.user,model_hotel_reservation,base.group_user,1,1,1,1

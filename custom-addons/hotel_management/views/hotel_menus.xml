@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_hotel_root"
+              name="Hotel Management"
+              sequence="10"/>
+
+    <!-- Front Desk -->
+    <menuitem id="menu_hotel_frontdesk"
+              name="Front Desk"
+              parent="menu_hotel_root"
+              sequence="10"/>
+
+    <menuitem id="menu_hotel_frontdesk_calendar"
+              name="Room Calendar"
+              parent="menu_hotel_frontdesk"
+              action="action_hotel_frontdesk_calendar"
+              sequence="10"/>
+
+    <menuitem id="menu_hotel_room_operations"
+              name="Room Operations"
+              parent="menu_hotel_root"
+              sequence="20"/>
+
+    <menuitem id="menu_hotel_reservation_list"
+              name="Reservation List"
+              parent="menu_hotel_room_operations"
+              action="action_hotel_reservation_list"
+              sequence="10"/>
+
+    <menuitem id="menu_hotel_checkin_list"
+              name="Check-In List"
+              parent="menu_hotel_room_operations"
+              action="action_hotel_checkin_list"
+              sequence="20"/>
+
+    <menuitem id="menu_hotel_inhouse_list"
+              name="Guest In-House List"
+              parent="menu_hotel_room_operations"
+              action="action_hotel_inhouse_list"
+              sequence="30"/>
+
+    <menuitem id="menu_hotel_checkout_list"
+              name="Check-Out List"
+              parent="menu_hotel_room_operations"
+              action="action_hotel_checkout_list"
+              sequence="40"/>
+
+    <menuitem id="menu_hotel_temp_room_list"
+              name="Temp Room List"
+              parent="menu_hotel_room_operations"
+              action="action_hotel_temp_room_list"
+              sequence="50"/>
+
+    <menuitem id="menu_hotel_noshow_list"
+              name="No Show List"
+              parent="menu_hotel_room_operations"
+              action="action_hotel_noshow_list"
+              sequence="60"/>
+
+    <menuitem id="menu_hotel_cancelled_list"
+              name="Cancelled List"
+              parent="menu_hotel_room_operations"
+              action="action_hotel_cancelled_list"
+              sequence="70"/>
+
+    <!-- Master Data / Configuration -->
+    <menuitem id="menu_hotel_config"
+              name="Configuration"
+              parent="menu_hotel_root"
+              sequence="90"/>
+
+    <menuitem id="menu_hotel_rooms"
+              name="Rooms"
+              parent="menu_hotel_config"
+              action="action_hotel_room"
+              sequence="10"/>
+
+    <menuitem id="menu_hotel_room_types"
+              name="Room Types"
+              parent="menu_hotel_config"
+              action="action_hotel_room_type"
+              sequence="20"/>
+
+    <menuitem id="menu_hotel_rate_plans"
+              name="Rate Plans"
+              parent="menu_hotel_config"
+              action="action_hotel_rate_plan"
+              sequence="30"/>
+
+    <menuitem id="menu_hotel_tariffs"
+              name="Tariff Chart"
+              parent="menu_hotel_config"
+              action="action_hotel_tariff"
+              sequence="40"/>
+
+    <menuitem id="menu_hotel_guests"
+              name="Guests"
+              parent="menu_hotel_config"
+              action="action_hotel_guests"
+              sequence="50"/>
+
+    <menuitem id="menu_hotel_travel_agents"
+              name="Travel Agents / OTA"
+              parent="menu_hotel_config"
+              action="action_hotel_travel_agents"
+              sequence="60"/>
+</odoo>

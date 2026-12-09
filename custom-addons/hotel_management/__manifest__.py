@@ -1,0 +1,20 @@
+{
+    'name': 'Hotel Management System',
+    'version': '18.0.1.0.0',
+    'category': 'Hospitality',
+    'summary': 'Manajemen Kamar, Reservasi, Check-in/Check-out, dan Folio Tamu',
+    'author': 'Akhi Dev',
+    'depends': ['base', 'mail', 'account'],
+    'data': [
+        'security/ir.model.access.csv',
+        'data/ir_sequence_data.xml',
+        'views/hotel_room_views.xml',
+        'views/hotel_rate_views.xml',
+        'views/res_partner_views.xml',
+        'views/hotel_reservation_views.xml',
+        'views/hotel_menus.xml',
+    ],
+    'installable': True,
+    'application': True,
+    'license': 'LGPL-3',
+}

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Room Type Views -->
+    <record id="view_hotel_room_type_list" model="ir.ui.view">
+        <field name="name">hotel.room.type.list</field>
+        <field name="model">hotel.room.type</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="base_occupancy"/>
+                <field name="max_occupancy"/>
+                <field name="max_children"/>
+                <field name="room_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hotel_room_type_form" model="ir.ui.view">
+        <field name="name">hotel.room.type.form</field>
+        <field name="model">hotel.room.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="base_occupancy"/>
+                            <field name="max_occupancy"/>
+                            <field name="max_children"/>
+                            <field name="room_count"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="Room type description..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hotel_room_type" model="ir.actions.act_window">
+        <field name="name">Room Types</field>
+        <field name="res_model">hotel.room.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Room Views -->
+    <record id="view_hotel_room_list" model="ir.ui.view">
+        <field name="name">hotel.room.list</field>
+        <field name="model">hotel.room</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="room_type_id"/>
+                <field name="floor"/>
+                <field name="block"/>
+                <field name="hk_status" widget="badge"
+                       decoration-success="hk_status == 'clean'"
+                       decoration-danger="hk_status in ('dirty', 'repair', 'dnr')"
+                       decoration-warning="hk_status in ('touch_up', 'inspect')"
+                       decoration-info="hk_status == 'house_use'"/>
+                <field name="occupancy_status" widget="badge"
+                       decoration-success="occupancy_status == 'vacant'"
+                       decoration-warning="occupancy_status == 'occupied'"/>
+                <field name="current_reservation_id"/>
+                <field name="notes"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hotel_room_kanban" model="ir.ui.view">
+        <field name="name">hotel.room.kanban</field>
+        <field name="model">hotel.room</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="room_type_id"/>
+                <field name="hk_status"/>
+                <field name="occupancy_status"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <strong class="fs-5">Room <field name="name"/></strong>
+                            <field name="occupancy_status" widget="label_selection" options="{'classes': {'vacant': 'success', 'occupied': 'warning'}}"/>
+                        </div>
+                        <div class="text-muted"><field name="room_type_id"/></div>
+                        <div class="mt-2">
+                            <field name="hk_status" widget="badge"
+                                   decoration-success="hk_status == 'clean'"
+                                   decoration-danger="hk_status in ('dirty', 'repair', 'dnr')"
+                                   decoration-warning="hk_status in ('touch_up', 'inspect')"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_hotel_room_form" model="ir.ui.view">
+        <field name="name">hotel.room.form</field>
+        <field name="model">hotel.room</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_set_clean" string="Mark Clean" type="object" class="btn-primary" invisible="hk_status == 'clean'"/>
+                    <button name="action_set_dirty" string="Mark Dirty" type="object" invisible="hk_status == 'dirty'"/>
+                    <field name="hk_status" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="room_type_id"/>
+                            <field name="floor"/>
+                            <field name="block"/>
+                        </group>
+                        <group>
+                            <field name="occupancy_status"/>
+                            <field name="current_reservation_id"/>
+                        </group>
+                    </group>
+                    <field name="notes" placeholder="Room remarks..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hotel_room" model="ir.actions.act_window">
+        <field name="name">Rooms</field>
+        <field name="res_model">hotel.room</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+</odoo>

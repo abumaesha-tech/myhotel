@@ -1,0 +1,17 @@
+Berikut 10 skenario uji coba (*test case*) untuk menguji mekanisme **anti *double booking*** pada sistem reservasi hotel, mencakup kondisi *race condition* (permintaan bersamaan), rentang tanggal tumpang tindih (*overlap*), status pembayaran/hold, hingga perubahan jadwal dan operasional *front office*.
+
+1. **Pemesanan bersamaan (race condition) pada kamar terakhir:** Dua tamu (atau dua saluran—misalnya web dan walk-in/resepsionis) menekan tombol konfirmasi di detik yang sama untuk 1 unit kamar tersisa pada tanggal yang sama. Sistem harus meloloskan tepat 1 transaksi dan menolak/mengalihkan transaksi kedua dengan pesan ketersediaan habis.
+2. **Rentang tanggal tumpang tindih sebagian (partial overlap):** Reservasi A menempati tanggal **12–15 Des**. Uji reservasi B untuk **14–17 Des** pada kamar/tipe yang sama. Sistem harus mendeteksi irisan tanggal **14–15 Des** dan menolak pemesanan.
+3. **Rentang tanggal mengapit penuh (enclosing range):** Reservasi A menempati tanggal **13–14 Des**. Uji reservasi B untuk **12–16 Des** pada kamar yang sama. Sistem harus menolak karena seluruh rentang A berada di dalam rentang B.
+4. **Rentang tanggal berada di dalam reservasi lain (contained range):** Reservasi A menempati tanggal **10–20 Des**. Uji reservasi B untuk **14–16 Des** pada kamar yang sama. Sistem harus menolak meskipun tanggal B lebih singkat.
+5. **Tanggal check-out sama dengan check-in reservasi berikutnya (back-to-back / turnover):** Reservasi A **check-in 12 Des, check-out 14 Des**. Uji reservasi B **check-in 14 Des, check-out 16 Des** pada kamar yang sama. Sistem harus **mengizinkan** (asalkan ada jeda *turnover*/housekeeping) karena tanggal 14 Des adalah hari keluar tamu A.
+6. **Hold sementara saat proses pembayaran (payment lock / TTL):** Tamu A memilih kamar dan masuk ke halaman pembayaran dengan status *pending/hold* selama 15 menit. Selama masa *hold* aktif, tamu B mencoba memesan kamar yang sama pada tanggal yang sama—sistem harus memblokir/menandai kamar tidak tersedia sampai *hold* tamu A kedaluwarsa (*expired*) atau dibatalkan.
+7. **Ketersediaan tipe kamar vs assign nomor kamar spesifik:** Tersedia 2 unit tipe *Deluxe* (Kamar 201 dan 202) untuk 12–13 Des. Tamu A dan B memesan 1 unit *Deluxe* masing-masing (sistem menugaskan 201 dan 202). Saat tamu C mencoba memesan tipe *Deluxe* pada tanggal yang sama, sistem harus menolak karena kuota tipe kamar sudah 0.
+8. **Perpanjangan masa inap (extend stay) bertabrakan dengan booking lain:** Tamu A menginap **12–14 Des** dan mengajukan perpanjangan (*extend*) sampai **16 Des**, sementara kamar tersebut sudah terisi mulai **15 Des** oleh tamu B. Sistem harus menolak perpanjangan untuk nomor kamar tersebut dan menawarkan pindah kamar (jika ada kamar lain yang kosong) atau menolak jika penuh.
+9. **Perubahan tanggal (reschedule) pada reservasi aktif:** Reservasi A **12–14 Des** diubah jadwalnya menjadi **15–17 Des**, padahal tanggal **16 Des** sudah ada reservasi lain pada kamar yang sama. Sistem harus memvalidasi tanggal tujuan terlebih dahulu sebelum melepas kunci tanggal lama—jika bentrok, *reschedule* gagal dan jadwal **12–14 Des** tetap aman.
+10. **Pembatalan atau kamar *maintenance/out of order* (OOO):**
+* *Sub-uji pembatalan:* Reservasi A **12–14 Des** dibatalkan (*cancelled*) atau *expired*; reservasi B pada **12–14 Des** harus langsung bisa masuk tanpa bentrok.
+* *Sub-uji maintenance:* Kamar 105 ditandai *Out of Order* pada **12–13 Des** oleh admin/resepsionis; reservasi baru pada tanggal tersebut tidak boleh dapat mengalokasikan Kamar 105.
+
+
+
